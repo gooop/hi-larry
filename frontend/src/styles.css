@@ -184,6 +184,28 @@ h2 {
     1px 1px 0 var(--shadow-medium);
 }
 
+/* Gray button */
+.button-gray {
+    background: var(--color-gray-light);
+    color: var(--color-gray-dark);
+    box-shadow: inset -1px -1px 0 var(--color-gray),
+    inset 1px 1px 0 var(--color-gray-very-light),
+    3px 3px 0 var(--shadow-medium);
+}
+
+.button-gray:hover {
+    background: var(--color-gray-very-light);
+    box-shadow: inset -1px -1px 0 var(--color-gray),
+    inset 1px 1px 0 var(--color-gray-very-light),
+    2px 2px 0 var(--shadow-medium);
+}
+
+.button-gray:active {
+    box-shadow: inset -1px -1px 0 var(--color-gray),
+    inset 1px 1px 0 var(--color-gray-very-light),
+    1px 1px 0 var(--shadow-medium);
+}
+
 /* Neutral button (beige) */
 .button-neutral {
     background: var(--color-beige);
@@ -617,4 +639,47 @@ input[type="file"]::file-selector-button:hover {
     display: block;
     width: 3rem;
     height: auto;
+}
+
+/* Floating Window */
+.floating-window {
+    background: var(--color-beige-light);
+    border: 3px solid var(--color-gray-dark);
+    box-shadow: 4px 4px 0 var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+}
+
+.floating-window-handle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-brown);
+    color: var(--color-beige-light);
+    padding: 0.4rem 0.8rem;
+    cursor: grab;
+    user-select: none;
+}
+
+.floating-window-handle:active {
+    cursor: grabbing;
+}
+
+.floating-window-title {
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.floating-window-close {
+    width: 2.4rem;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.2rem;
+    border-width: 2px;
+}
+
+.floating-window-body {
+    flex: 1;
+    padding: 1rem;
+    overflow: auto;
 }

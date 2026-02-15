@@ -11,6 +11,7 @@ import FileUploader from './components/FileUploader';
 import GitHubLink from './components/GitHubLink';
 import './colors.css';
 import './styles.css';
+import FloatingWindow from './components/FloatingWindow.tsx';
 
 type Status = 'idle' | 'success' | 'error';
 
@@ -110,6 +111,7 @@ export default function App() {
         </div>
         <footer className="github-footer">
           <GitHubLink />
+          <FloatingWindow />
         </footer>
       </div>
     </>
