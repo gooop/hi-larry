@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import DeleteModal from './DeleteModal';
+import { DeleteModal } from './DeleteModal.tsx';
 
 describe('DeleteModal', () => {
   const defaultProps = {

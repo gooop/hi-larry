@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import FileItem from './FileItem.tsx';
 import userEvent from '@testing-library/user-event';
+import { FileItem } from './FileItem.tsx';
 
 describe('FileItem', () => {
   //TODO: fix this test

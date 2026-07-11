@@ -5,12 +5,12 @@ interface InputProps {
   setFn: (value: string) => void;
 }
 
-export default function Input({
+export const Input = ({
   label,
   placeholder,
   value,
   setFn,
-}: InputProps) {
+}: InputProps) => {
   return (
     <div className="input-group">
       <input

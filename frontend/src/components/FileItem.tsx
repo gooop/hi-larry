@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import Dropdown from './Dropdown.tsx';
-import Input from './Input.tsx';
+import { Dropdown } from './Dropdown.tsx';
+import { Input } from './Input.tsx';
 
 import { FileMetadata } from '../api.ts';
-import TypeIcon from './TypeIcon.tsx';
+import { TypeIcon } from './TypeIcon.tsx';
 
 interface FileItemProps {
   fileMetadata: FileMetadata;
@@ -12,12 +12,12 @@ interface FileItemProps {
   openDeleteModal: (filename: string) => void;
 }
 
-export default function FileItem({
+export const FileItem = ({
   fileMetadata,
   openDeleteModal,
   onEditMetadata,
   onDownload,
-}: FileItemProps) {
+}: FileItemProps) => {
   const { filename, title: customTitle, author, type } = fileMetadata;
   const title = customTitle === '' ? filename : (customTitle ?? filename);
   const [isSelected, setIsSelected] = useState(false);
@@ -121,4 +121,4 @@ export default function FileItem({
       </article>
     </div>
   );
-}
+};

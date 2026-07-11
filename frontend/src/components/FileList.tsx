@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { FileMetadata } from '../api';
-import DeleteModal from './DeleteModal.tsx';
-import FileItem from './FileItem.tsx';
+import { FileItem } from './FileItem.tsx';
+import { DeleteModal } from './DeleteModal.tsx';
 
 interface FileListProps {
   files: FileMetadata[];
@@ -10,29 +10,29 @@ interface FileListProps {
   onEditMetadata: ({ filename, title, author, type }: FileMetadata) => void;
 }
 
-export default function FileList({
+export const FileList = ({
   files,
   onDownload,
   onDelete,
   onEditMetadata,
-}: FileListProps) {
+}: FileListProps) => {
   const [fileSelectedForDelete, setFileSelectedForDelete] = useState<
     string | null
   >(null);
 
   const isDeleteModalOpen = fileSelectedForDelete !== null;
-  function openDeleteModal(filename: string) {
+  const openDeleteModal = (filename: string) => {
     setFileSelectedForDelete(filename);
-  }
+  };
 
-  function closeDeleteModal() {
+  const closeDeleteModal = () => {
     setFileSelectedForDelete(null);
-  }
+  };
 
-  function handleDeleteSubmit(filename: string) {
+  const handleDeleteSubmit = (filename: string) => {
     onDelete(filename);
     closeDeleteModal();
-  }
+  };
 
   const sortedFiles = useMemo(() => {
     return [...files].sort((a, b) => {

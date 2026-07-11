@@ -6,15 +6,15 @@ import {
   FileMetadata,
   listFiles,
 } from './api';
-import FileList from './components/FileList';
-import FileUploader from './components/FileUploader';
-import GitHubLink from './components/GitHubLink';
+import { FileList } from './components/FileList';
+import { FileUploader } from './components/FileUploader';
+import { GitHubLink } from './components/GitHubLink';
 import './colors.css';
 import './styles.css';
 
 type Status = 'idle' | 'success' | 'error';
 
-export default function App() {
+export const App = () => {
   const [files, setFiles] = useState<FileMetadata[]>([]);
   const [operationStatus, setOperationStatus] = useState<Status>('idle');
   const [operationMessage, setOperationMessage] = useState('');
@@ -114,4 +114,4 @@ export default function App() {
       </div>
     </>
   );
-}
+};

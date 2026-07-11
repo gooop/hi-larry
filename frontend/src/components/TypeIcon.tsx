@@ -7,7 +7,7 @@ interface TypeIconProps {
   type: string | undefined;
 }
 
-export default function TypeIcon({ type }: TypeIconProps) {
+export const TypeIcon = ({ type }: TypeIconProps) => {
   let icon = null;
   switch (type) {
     case 'Book':

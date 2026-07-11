@@ -8,22 +8,22 @@ interface DeleteModalProps {
   onConfirm: (filename: string) => void;
 }
 
-export default function DeleteModal({
+export const DeleteModal = ({
   filename,
   isOpen,
   onClose,
   onConfirm,
-}: DeleteModalProps) {
+}: DeleteModalProps) => {
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
-    function closeOnEscape(event: KeyboardEvent) {
+    const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
-    }
+    };
 
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
@@ -33,17 +33,17 @@ export default function DeleteModal({
     return null;
   }
 
-  function handleSubmit(event: React.FormEvent) {
+  const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     onConfirm(filename);
-  }
+  };
 
-  function closeOnBackdropClick(event: React.MouseEvent) {
+  const closeOnBackdropClick = (event: React.MouseEvent) => {
     const clickedOnBackdrop = event.target === event.currentTarget;
     if (clickedOnBackdrop) {
       onClose();
     }
-  }
+  };
 
   return createPortal(
     <div
@@ -73,4 +73,4 @@ export default function DeleteModal({
     </div>,
     document.body
   );
-}
+};

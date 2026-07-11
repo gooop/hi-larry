@@ -1,6 +1,6 @@
 import GitHubLogo from '../../assets/GitHub_Invertocat_Black.svg';
 
-export default function GitHubLink() {
+export const GitHubLink = () => {
   const handleClick = () => {
     window.open(
       'https://github.com/gooop/hi-larry',

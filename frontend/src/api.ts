@@ -5,7 +5,7 @@ export type FileMetadata = {
   type?: string;
 };
 
-export async function listFiles(): Promise<FileMetadata[]> {
+export const listFiles = async (): Promise<FileMetadata[]> => {
   const response = await fetch('/list');
   if (!response.ok) {
     throw new Error('Failed to load files');
@@ -13,7 +13,7 @@ export async function listFiles(): Promise<FileMetadata[]> {
   return response.json();
 }
 
-export async function deleteFile(filename: string): Promise<void> {
+export const deleteFile = async (filename: string): Promise<void> => {
   const response = await fetch(`/delete/${filename}`, { method: 'DELETE' });
   if (!response.ok) {
     if (response.status === 404) {
@@ -23,10 +23,10 @@ export async function deleteFile(filename: string): Promise<void> {
   }
 }
 
-export function uploadFile(
+export const uploadFile = (
   file: File,
   onProgress?: (percent: number) => void
-): Promise<void> {
+): Promise<void> => {
   return new Promise((resolve, reject) => {
     const formData = new FormData();
     formData.append('file', file);
@@ -57,16 +57,16 @@ export function uploadFile(
   });
 }
 
-export function downloadFile(filename: string): void {
+export const downloadFile = (filename: string): void => {
   window.location.href = `/download/${filename}`;
-}
+};
 
-export async function editFileMetadata({
+export const editFileMetadata = async ({
   filename,
   title,
   author,
   type,
-}: FileMetadata): Promise<void> {
+}: FileMetadata): Promise<void> => {
   const response = await fetch('/metadata', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

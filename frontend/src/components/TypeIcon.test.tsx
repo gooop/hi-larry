@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import TypeIcon from './TypeIcon.tsx';
+import { TypeIcon } from './TypeIcon.tsx';
 import bookIcon from '../../assets/book.svg';
 import audiobookIcon from '../../assets/audiobook.svg';
 import booksIcon from '../../assets/books.svg';

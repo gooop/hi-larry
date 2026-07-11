@@ -9,11 +9,11 @@ interface FileUploaderProps {
 
 type Status = 'idle' | 'uploading' | 'success' | 'error';
 
-export default function FileUploader({
+export const FileUploader = ({
   onUploadComplete,
   externalStatus,
   onClearExternalStatus
-}: FileUploaderProps) {
+}: FileUploaderProps) => {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [progress, setProgress] = useState(0);

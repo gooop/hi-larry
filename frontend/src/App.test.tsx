@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import App from './App';
 import * as api from './api';
+import { App } from './App.tsx';
 
 vi.mock('./api', () => ({
   listFiles: vi.fn(),

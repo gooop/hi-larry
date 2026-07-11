@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import Dropdown from './Dropdown.tsx';
+import { Dropdown } from './Dropdown.tsx';
 
 describe('Dropdown', () => {
   it('renders a select with a label', () => {

@@ -4,7 +4,7 @@ interface DropdownProps {
   setFn: (value: string) => void;
 }
 
-export default function Dropdown({ label, value, setFn }: DropdownProps) {
+export const Dropdown = ({ label, value, setFn }: DropdownProps) => {
   return (
     <div className="input-group">
       <select
