@@ -10,6 +10,7 @@ vi.mock('./api', () => ({
   downloadFile: vi.fn(),
   uploadFile: vi.fn(),
   editFileMetadata: vi.fn(),
+  listEvents: vi.fn().mockResolvedValue([]),
 }));
 
 describe('App', () => {

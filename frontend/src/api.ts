@@ -5,6 +5,41 @@ export type FileMetadata = {
   type?: string;
 };
 
+export type BookClubEvent = {
+  id: number;
+  date: string; // YYYY-MM-DD
+  time?: string;
+  location?: string;
+  bookTitle?: string;
+  bookAuthor?: string;
+  readThrough?: string;
+};
+
+// Stub for a future GET /events endpoint; returns dummy data in the
+// shape the backend will eventually serve.
+export async function listEvents(): Promise<BookClubEvent[]> {
+  return [
+    {
+      id: 1,
+      date: '2026-07-24',
+      time: '7:00 PM',
+      location: "Gavin's place",
+      bookTitle: 'Braiding Sweetgrass',
+      bookAuthor: 'Robin Wall Kimmerer',
+      readThrough: 'Chapter 9',
+    },
+    {
+      id: 2,
+      date: '2026-08-14',
+      time: '7:30 PM',
+      location: 'The library annex',
+      bookTitle: 'Braiding Sweetgrass',
+      bookAuthor: 'Robin Wall Kimmerer',
+      readThrough: 'Chapter 17',
+    },
+  ];
+}
+
 export async function listFiles(): Promise<FileMetadata[]> {
   const response = await fetch('/list');
   if (!response.ok) {
